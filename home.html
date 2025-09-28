@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ٌReadCast AI News Summarizer (Static HTML Version)</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-slate-900 text-white min-h-screen font-sans">
+    <!-- ========= Navbar ========= -->
+
+    <nav class="bg-slate-900/80 backdrop-blur-md shadow-md fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+
+            <!-- Logo + Name -->
+            <div class="flex items-center gap-3">
+                <img src="https://cdn-icons-png.flaticon.com/512/2965/2965879.png" alt="logo" class="w-8 h-8">
+                <a href="home.html"
+                    class="text-2xl font-bold text-white tracking-wide hover:text-blue-400 transition-colors duration-300">
+                    ReadCast
+                </a>
+            </div>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex gap-6 text-base font-medium items-center">
+                <a href="home.html" class="text-white hover:text-blue-400 transition-colors duration-300">Home</a>
+                <a href="#trending" class="text-white hover:text-blue-400 transition-colors duration-300">Trending
+                    News</a>
+                <a href="#categories"
+                    class="text-white hover:text-blue-400 transition-colors duration-300">Categories</a>
+                <a href="#services" class="text-white hover:text-blue-400 transition-colors duration-300">Services</a>
+                <a href="profile.html" class="text-white hover:text-blue-400 transition-colors duration-300">Profile</a>
+                <a href="signIn.html"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-300 text-white shadow-md">
+                    Login
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-white text-3xl focus:outline-none">☰</button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-700">
+            <a href="#home" class="block px-6 py-3 hover:bg-slate-800 transition">Home</a>
+            <a href="#trending" class="block px-6 py-3 hover:bg-slate-800 transition">Trending News</a>
+            <a href="#categories" class="block px-6 py-3 hover:bg-slate-800 transition">Categories</a>
+            <a href="#services" class="block px-6 py-3 hover:bg-slate-800 transition">Services</a>
+            <a href="profile.html" class="block px-6 py-3 hover:bg-slate-800 transition">Profile</a>
+            <a href="signIn.html" class="block px-6 py-3 text-blue-400 hover:bg-slate-800 transition">Login</a>
+        </div>
+    </nav>
+
+    <script>
+        const menuBtn = document.getElementById("menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+    </script>
+
+    <!-- ========= Full Width Hero Section ========= -->
+    <section
+        class="relative w-full bg-cover bg-center min-h-[80vh] flex flex-col items-center justify-center text-center px-4 pt-40 pb-20"
+        style="background-image: url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80');">
+
+        <div class="absolute inset-0 bg-black/60"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto">
+            <h1 class="text-3xl sm:text-5xl font-bold text-white mb-6 whitespace-nowrap overflow-hidden text-ellipsis">
+                Summarize, Listen, and Read the News
+            </h1>
+
+            <div class="flex w-full max-w-xl mx-auto mb-6">
+                <input type="text" placeholder="Paste article link here"
+                    class="flex-1 px-4 py-3 rounded-l-full focus:outline-none text-slate-800" />
+                <button class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3 rounded-r-full font-semibold">
+                    Process Article
+                </button>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <button
+                    class="flex items-center gap-2 px-5 py-3 bg-slate-100 text-slate-900 font-semibold rounded-full hover:bg-slate-200 transition-colors shadow-md">
+                    📖 Read Article
+                </button>
+                <button
+                    class="flex items-center gap-2 px-5 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/30">
+                    🔊 Listen Summary
+                </button>
+                <button
+                    class="flex items-center gap-2 px-5 py-3 bg-slate-700/50 text-white font-semibold rounded-full hover:bg-slate-700 transition-colors backdrop-blur-sm">
+                    ▶ Watch Trailer
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========= Trending Section ========= -->
+    <main class="p-6 max-w-7xl mx-auto">
+
+        <section class="mb-12" id="trending">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-white">Trending News</h2>
+
+            </div>
+            <div id="trending-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
+        </section>
+
+        <!-- ========= Technology Section ========= -->
+        <section class="mb-12" id="technology">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-white">Technology</h2>
+
+            </div>
+            <div id="tech-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
+        </section>
+
+        <script>
+            const newsApiKey = "983c4e5f231d4ba8a03f17d958e55fa2";
+            const HF_TOKEN = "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";
+            const HF_MODEL = "facebook/bart-large-cnn";
+
+            function sanitizeForAttr(str = "") { return encodeURIComponent(String(str)); }
+            function truncateToWords(text = "", maxWords = 250) {
+                const words = String(text).trim().split(/\s+/).filter(Boolean);
+                if (words.length <= maxWords) return text;
+                return words.slice(0, maxWords).join(" ") + "…";
+            }
+
+            async function loadSection(url, containerId, initialCount = 3) {
+                try {
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    const container = document.getElementById(containerId);
+                    container.innerHTML = "";
+
+                    const articles = data.articles || [];
+                    articles.forEach((article, i) => {
+                        const title = article.title || "Untitled";
+                        const description = article.description || "";
+                        const source = article.source?.name || "NEWS";
+                        const image = article.urlToImage || `https://picsum.photos/400/300?random=${i}`;
+                        const articleUrl = article.url || "#";
+
+                        const card = document.createElement("div");
+                        card.className = "bg-slate-800 rounded-xl overflow-hidden flex flex-col hover:scale-105 transition-transform duration-300";
+                        card.setAttribute("data-card", "news");
+                        card.setAttribute("data-index", i);
+
+                        card.innerHTML = `
+        <a href="${articleUrl}" target="_blank">
+          <img src="${image}" class="w-full h-40 object-cover" alt="">
+        </a>
+        <div class="p-5 flex flex-col flex-grow">
+          <p class="text-xs font-semibold text-blue-400 mb-1">${source}</p>
+          <h3 class="font-bold text-white mb-2 flex-grow">${title}</h3>
+          <p class="text-sm text-slate-400 mb-4 line-clamp-2">${description}</p>
+        
+          <div class="flex gap-3 mt-auto">
+            <button class="read-btn flex-1 bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-500 transition"
+              onclick="summarizeArticle(this)"
+              data-title="${sanitizeForAttr(title)}"
+              data-desc="${sanitizeForAttr(description)}"
+              data-url="${sanitizeForAttr(articleUrl)}"
+            >📖 Read Article</button>
+        
+            <button class="listen-btn flex-1 bg-slate-700 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-slate-600 transition"
+              onclick="toggleListen(this)"
+            >🔊 Listen</button>
+          </div>
+        
+          <div class="summary hidden mt-4 p-3 bg-slate-700 rounded-lg text-sm text-slate-200">
+            <strong>Summary:</strong> Loading...
+            <div class="mt-2 text-xs"><a class="text-blue-300 underline" href="${articleUrl}" target="_blank">Open original</a></div>
+          </div>
+        
+          <div class="listen hidden mt-4 p-3 bg-slate-700 rounded-lg text-sm text-slate-200">
+            <audio controls class="w-full audio-element">
+              <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${(i % 6) + 1}.mp3" type="audio/mpeg">
+            </audio>
+          </div>
+        </div>
+        `;
+
+                        if (i >= initialCount) card.style.display = "none";
+                        container.appendChild(card);
+                    });
+
+                    if (articles.length > initialCount) {
+                        const toggleBtn = document.createElement("button");
+                        toggleBtn.textContent = "View All";
+                        toggleBtn.className = "mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-400";
+                        toggleBtn.dataset.state = "less"; // less = عرض 3 فقط، more = عرض الكل
+                        toggleBtn.onclick = () => {
+                            const allCards = container.querySelectorAll('[data-card="news"]');
+                            if (toggleBtn.dataset.state === "less") {
+                                allCards.forEach(c => c.style.display = "flex");
+                                toggleBtn.textContent = "View Less";
+                                toggleBtn.dataset.state = "more";
+                            } else {
+                                allCards.forEach((c, i) => c.style.display = i < initialCount ? "flex" : "none");
+                                toggleBtn.textContent = "View All";
+                                toggleBtn.dataset.state = "less";
+                            }
+                        };
+                        container.parentElement.appendChild(toggleBtn);
+                    }
+
+                } catch (error) {
+                    console.error("Error fetching news:", error);
+                }
+            }
+
+            async function loadTrending() {
+                const url = `https://newsapi.org/v2/top-headlines?country=us&pageSize=10&apiKey=${newsApiKey}`;
+                await loadSection(url, "trending-container");
+            }
+
+            async function loadTechnology() {
+                const url = `https://newsapi.org/v2/top-headlines?category=technology&country=us&pageSize=10&apiKey=${newsApiKey}`;
+                await loadSection(url, "tech-container");
+            }
+
+            async function callHfSummarize(text) {
+                if (!HF_TOKEN) throw new Error("ضع HF_TOKEN قبل الاستعمال.");
+                const url = `https://api-inference.huggingface.co/models/${HF_MODEL}`;
+                const res = await fetch(url, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${HF_TOKEN}`, "Content-Type": "application/json" },
+                    body: JSON.stringify({ inputs: text, parameters: { max_length: 400, min_length: 150, do_sample: false }, options: { wait_for_model: true } })
+                });
+                if (!res.ok) {
+                    const txt = await res.text();
+                    throw new Error(`HuggingFace API: ${res.status} ${txt}`);
+                }
+                const data = await res.json();
+                if (Array.isArray(data) && data[0]?.generated_text) return data[0].generated_text;
+                if (data.generated_text) return data.generated_text;
+                if (typeof data === "string") return data;
+                return JSON.stringify(data);
+            }
+
+            async function summarizeArticle(btn) {
+                const card = btn.closest('[data-card="news"]') || btn.closest(".flex-col");
+                const summaryDiv = card.querySelector(".summary");
+                if (!summaryDiv) return;
+
+                if (!summaryDiv.classList.contains("hidden")) {
+                    summaryDiv.classList.add("hidden");
+                    return;
+                }
+
+                const title = decodeURIComponent(btn.dataset.title || "");
+                const description = decodeURIComponent(btn.dataset.desc || "");
+                const originalUrl = decodeURIComponent(btn.dataset.url || "");
+
+                const listen = card.querySelector(".listen");
+                if (listen && !listen.classList.contains("hidden")) {
+                    const audio = listen.querySelector("audio");
+                    try { audio.pause(); audio.currentTime = 0; } catch (e) { }
+                    listen.classList.add("hidden");
+                }
+
+                summaryDiv.classList.remove("hidden");
+                summaryDiv.innerHTML = `<strong>Summary:</strong> <span class="ml-2">⏳ Generating summary (HF)…</span>
+        <div class="mt-2 text-xs"><a class="text-blue-300 underline" href="${originalUrl}" target="_blank">Open original</a></div>`;
+
+                const hfInput = `Title: ${title}\n\nDescription: ${description}\n\nPlease summarize the above news in roughly 250 words, be factual and neutral.`;
+
+                try {
+                    const hfResp = await callHfSummarize(hfInput);
+                    const finalSummary = truncateToWords(hfResp, 250);
+                    summaryDiv.innerHTML = `<strong>Summary:</strong> ${finalSummary}
+        <div class="mt-2 text-xs"><a class="text-blue-300 underline" href="${originalUrl}" target="_blank">Open original</a></div>`;
+                } catch (err) {
+                    console.error("HF summarization error:", err);
+                    summaryDiv.innerHTML = `<strong>Error:</strong> ${err.message}
+        <div class="mt-2 text-xs"><a class="text-blue-300 underline" href="${originalUrl}" target="_blank">Open original</a></div>`;
+                }
+            }
+
+            function toggleListen(btn) {
+                const card = btn.closest('[data-card="news"]') || btn.closest(".flex-col");
+                const listen = card.querySelector(".listen");
+                const audio = listen.querySelector("audio");
+
+                const summary = card.querySelector(".summary");
+                if (summary && !summary.classList.contains("hidden")) summary.classList.add("hidden");
+
+                if (listen.classList.contains("hidden")) {
+                    document.querySelectorAll(".audio-element").forEach(a => {
+                        try { a.pause(); a.currentTime = 0; } catch (e) { }
+                        const parent = a.closest(".listen");
+                        if (parent) parent.classList.add("hidden");
+                    });
+                }
+                listen.classList.toggle("hidden");
+                if (!listen.classList.contains("hidden")) try { audio.play(); } catch (e) { }
+            }
+            function toggleListen(btn) {
+                const card = btn.closest('[data-card="news"]') || btn.closest(".flex-col");
+                const summaryDiv = card.querySelector(".summary");
+
+                if (!summaryDiv || summaryDiv.classList.contains("hidden")) return;
+
+                // إيقاف أي قراءة حالية
+                document.querySelectorAll(".listen-btn").forEach(b => b.textContent = "🔊 Listen");
+                speechSynthesis.cancel();
+
+                const text = summaryDiv.innerText.replace("Summary:", "").trim();
+                if (!text) return;
+
+                if (btn.dataset.speaking === "true") {
+                    // إيقاف القراءة
+                    speechSynthesis.cancel();
+                    btn.dataset.speaking = "false";
+                    btn.textContent = "🔊 Listen";
+                } else {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = "en-US";
+                    utterance.onend = () => {
+                        btn.dataset.speaking = "false";
+                        btn.textContent = "🔊 Listen";
+                    };
+                    speechSynthesis.speak(utterance);
+                    btn.dataset.speaking = "true";
+                    btn.textContent = "⏸ Pause";
+                }
+            }
+
+            loadTrending();
+            loadTechnology();
+        </script>
+
+
+        <!-- ========= Categories Section ========= -->
+        <section class="mt-16" id="categories">
+            <h2 class="text-2xl font-bold text-white mb-6">Categories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="sports">
+                    <span class="text-4xl mb-2">⚽</span>
+                    <span class="text-white font-semibold">Sports</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="food">
+                    <span class="text-4xl mb-2">🍔</span>
+                    <span class="text-white font-semibold">Food</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="tech">
+                    <span class="text-4xl mb-2">💻</span>
+                    <span class="text-white font-semibold">Technology</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="travel">
+                    <span class="text-4xl mb-2">✈</span>
+                    <span class="text-white font-semibold">Travel</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="movies">
+                    <span class="text-4xl mb-2">🎬</span>
+                    <span class="text-white font-semibold">Movies</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="politics">
+                    <span class="text-4xl mb-2">📰</span>
+                    <span class="text-white font-semibold">Politics</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="music">
+                    <span class="text-4xl mb-2">🎵</span>
+                    <span class="text-white font-semibold">Music</span>
+                </button>
+                <button
+                    class="bg-slate-800 hover:bg-slate-700 rounded-xl p-8 flex flex-col items-center justify-center category-btn"
+                    data-category="world">
+                    <span class="text-4xl mb-2">🌍</span>
+                    <span class="text-white font-semibold">World</span>
+                </button>
+            </div>
+
+            <!-- Hidden Section with Transition -->
+            <div id="category-section"
+                class="max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out">
+                <h3 id="category-title" class="text-xl font-bold text-white mb-4"></h3>
+                <div class="relative">
+                    <!-- ✅ overflow-hidden instead of overflow-x-auto -->
+                    <div id="slider" class="flex gap-6 pb-4 overflow-hidden">
+                        <script>
+                            for (let i = 1; i <= 10; i++) {
+                                document.write(`
+                  <div class="bg-slate-800 rounded-xl min-w-[250px] flex-shrink-0 p-4 hover:scale-105 transition-transform">
+                    <img src="https://picsum.photos/seed/cat${i}/300/200" class="rounded-lg mb-3">
+                    <h4 class="text-white font-bold mb-1">News Title ${i}</h4>
+                    <p class="text-slate-400 text-sm mb-3">Short description about news ${i}.</p>
+                    <div class="flex gap-3 mt-auto">
+                      <a href="#"
+                        class="flex-1 bg-blue-600 text-white text-sm font-medium py-2 px-3 rounded-lg text-center hover:bg-blue-500 transition">
+                        📖 Read Article
+                      </a>
+                      <button
+                        class="flex-1 bg-slate-700 text-white text-sm font-medium py-2 px-3 rounded-lg hover:bg-slate-600 transition">
+                        🔊 Listen
+                      </button>
+                    </div>
+                  </div>
+                `);
+                            }
+                        </script>
+                    </div>
+
+                    <button id="prev"
+                        class="absolute left-0 top-1/2 -translate-y-1/2 bg-slate-700/70 px-3 py-2 rounded-full">‹</button>
+                    <button id="next"
+                        class="absolute right-0 top-1/2 -translate-y-1/2 bg-slate-700/70 px-3 py-2 rounded-full">›</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========= Services Section ========= -->
+        <section class="bg-slate-800/40 py-16 mt-20" id="services">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center text-white mb-12">Our Services</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div
+                        class="group bg-slate-900 rounded-2xl p-6 text-center shadow-lg hover:shadow-blue-500/30 hover:scale-105 transition-transform">
+                        <div class="text-5xl mb-4 group-hover:rotate-6 transition-transform">📰</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">AI Summaries</h3>
+                        <p class="text-slate-400 text-sm">Get instant and concise AI-generated summaries for any article
+                            link.</p>
+                    </div>
+                    <div
+                        class="group bg-slate-900 rounded-2xl p-6 text-center shadow-lg hover:shadow-blue-500/30 hover:scale-105 transition-transform">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🔊</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Audio Narration</h3>
+                        <p class="text-slate-400 text-sm">Convert news summaries into speech with natural voice
+                            narration.</p>
+                    </div>
+                    <div
+                        class="group bg-slate-900 rounded-2xl p-6 text-center shadow-lg hover:shadow-blue-500/30 hover:scale-105 transition-transform">
+                        <div class="text-5xl mb-4 group-hover:rotate-12 transition-transform">📊</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Analytics</h3>
+                        <p class="text-slate-400 text-sm">Track trends and see what topics are making headlines
+                            worldwide.</p>
+                    </div>
+                    <div
+                        class="group bg-slate-900 rounded-2xl p-6 text-center shadow-lg hover:shadow-blue-500/30 hover:scale-105 transition-transform">
+                        <div class="text-5xl mb-4 group-hover:scale-125 transition-transform">⚡</div>
+                        <h3 class="text-xl font-semibold text-white mb-2">Creative Tools</h3>
+                        <p class="text-slate-400 text-sm">Explore innovative AI-powered features like trailers and
+                            highlights.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========= Footer ========= -->
+    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 mt-20 w-full">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Pulse AI</h3>
+                <p class="text-sm leading-relaxed">
+                    Smart AI-powered news summarizer. Read less, know more – stay updated with the latest
+                    stories in seconds.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="home.html" class="hover:text-blue-400 transition">Home</a></li>
+                    <li><a href="#trending" class="hover:text-blue-400 transition">Trending</a></li>
+                    <li><a href="#categories" class="hover:text-blue-400 transition">Categories</a></li>
+                    <li><a href="#services" class="hover:text-blue-400 transition">Services</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Contact</h3>
+                <ul class="space-y-2 text-sm">
+                    <li>Email: <a href="mailto:info@pulseai.com"
+                            class="hover:text-blue-400 transition">info@pulseai.com</a></li>
+                    <li>Phone: <a href="tel:+123456789" class="hover:text-blue-400 transition">+1 234 567 89</a></li>
+                    <li>Location: Amman, Jordan</li>
+                </ul>
+            </div>
+            <!-- Social Media -->
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Follow Us</h3>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-blue-600 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path
+                                d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.404.597 24 1.325 24h11.482V14.708H9.847v-3.62h2.96V8.412c0-2.933 1.792-4.534 4.41-4.534 1.254 0 2.332.093 2.644.135v3.067l-1.816.001c-1.425 0-1.7.678-1.7 1.67v2.187h3.396l-.442 3.62h-2.954V24h5.787C23.403 24 24 23.404 24 22.676V1.325C24 .597 23.403 0 22.675 0z" />
+                        </svg>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-blue-400 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path
+                                d="M24 4.557a9.93 9.93 0 0 1-2.828.775A4.932 4.932 0 0 0 23.337 3.1a9.864 9.864 0 0 1-3.127 1.195 4.916 4.916 0 0 0-8.38 4.482A13.94 13.94 0 0 1 1.671 3.149a4.916 4.916 0 0 0 1.523 6.562 4.897 4.897 0 0 1-2.229-.616c-.054 2.281 1.581 4.415 3.949 4.89a4.935 4.935 0 0 1-2.224.084 4.919 4.919 0 0 0 4.588 3.417A9.868 9.868 0 0 1 0 19.54a13.94 13.94 0 0 0 7.548 2.212c9.057 0 14.01-7.514 14.01-14.01 0-.213-.005-.425-.014-.636A10.01 10.01 0 0 0 24 4.557z" />
+                        </svg>
+                    </a>
+                    <a href="#"
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-pink-500 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 
+              1.366.062 2.633.334 3.608 1.31.975.975 
+              1.248 2.242 1.31 3.608.058 1.266.07 
+              1.646.07 4.85s-.012 3.584-.07 
+              4.85c-.062 1.366-.335 2.633-1.31 
+              3.608-.975.976-2.242 1.248-3.608 
+              1.31-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.31-.976-.975-1.248-2.242-1.31-3.608C2.175 
+              15.797 2.163 15.417 2.163 
+              12s.012-3.584.07-4.85c.062-1.366.334-2.633 
+              1.31-3.608.975-.976 2.242-1.248 
+              3.608-1.31C8.416 2.175 8.796 2.163 12 
+              2.163zm0-2.163C8.741 0 8.332.012 
+              7.052.07 5.775.127 4.638.398 
+              3.678 1.358c-.96.96-1.231 2.097-1.288 
+              3.374C2.332 6.012 2.32 6.421 2.32 
+              12s.012 5.988.07 7.268c.057 1.277.328 
+              2.414 1.288 3.374.96.96 2.097 1.231 
+              3.374 1.288C8.332 23.988 8.741 24 
+              12 24s3.668-.012 4.948-.07c1.277-.057 
+              2.414-.328 3.374-1.288.96-.96 
+              1.231-2.097 1.288-3.374.058-1.28.07-1.689.07-7.268s-.012-5.988-.07-7.268c-.057-1.277-.328-2.414-1.288-3.374-.96-.96-2.097-1.231-3.374-1.288C15.668.012 15.259 0 12 
+              0z" />
+                            <path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 
+              6.162 6.162 0 0 0 0-12.324zm0 
+              10.162a4 4 0 1 1 0-8 4 4 0 0 
+              1 0 8z" />
+                            <circle cx="18.406" cy="5.594" r="1.44" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-slate-700 mt-12 pt-6 text-center text-sm text-slate-500">
+            © 2025 Pulse AI. All rights reserved.
+        </div>
+    </footer>
+
+
+    <script>
+        const categoryBtns = document.querySelectorAll(".category-btn");
+        const categorySection = document.getElementById("category-section");
+        const categoryTitle = document.getElementById("category-title");
+        const slider = document.getElementById("slider");
+        let activeCategory = null;
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const cat = btn.dataset.category;
+                if (activeCategory === cat && categorySection.classList.contains("opacity-100")) {
+                    categorySection.classList.remove("max-h-[1000px]", "opacity-100");
+                    categorySection.classList.add("max-h-0", "opacity-0", "overflow-hidden");
+                    activeCategory = null;
+                } else {
+                    activeCategory = cat;
+                    categoryTitle.textContent = cat.charAt(0).toUpperCase() + cat.slice(1) + " News";
+                    categorySection.classList.remove("max-h-0", "opacity-0", "overflow-hidden");
+                    categorySection.classList.add("max-h-[1000px]", "opacity-100");
+                    categorySection.scrollIntoView({ behavior: "smooth" });
+                }
+            });
+        });
+
+        document.getElementById("prev").addEventListener("click", () => {
+            slider.scrollBy({ left: -300, behavior: "smooth" });
+        });
+        document.getElementById("next").addEventListener("click", () => {
+            slider.scrollBy({ left: 300, behavior: "smooth" });
+        });
+    </script>
+
+
+
+
+
+</body>
+
+</html>
